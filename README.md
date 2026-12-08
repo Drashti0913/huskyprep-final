@@ -25,7 +25,7 @@ taught by Prof. John Alexis Guerra Gómez.
 - Live app: [huskyprep-final.onrender.com](https://huskyprep-final.onrender.com)
 - Project 3 version: [github.com/Drashti0913/huskyprep](https://github.com/Drashti0913/huskyprep), live at [huskyprep.onrender.com](https://huskyprep.onrender.com)
 - Final project video: TODO-add-final-video-link
-- Final project slides: TODO-add-final-slides-link
+- Final project slides: [Google Slides](https://docs.google.com/presentation/d/1DAWBGTOgkRwDFFQlphJq97HfQb2fC9n5lhwd53qLB-c/edit?usp=sharing)
 - Usability study report: TODO-add-usability-report-link
 - Project 3 video: [YouTube](https://youtu.be/nGKc4q1QWD0)
 - Project 3 slides: [Google Slides](https://docs.google.com/presentation/d/1Y3Ol38MDR39I9MwgHsdD70JorNTz_zEl5H7wt61QMBA/edit?usp=sharing)
