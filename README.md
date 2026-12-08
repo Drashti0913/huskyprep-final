@@ -22,7 +22,7 @@ taught by Prof. John Alexis Guerra Gómez.
 ## Links
 
 - Code: [github.com/Drashti0913/huskyprep-final](https://github.com/Drashti0913/huskyprep-final)
-- Live app: TODO-add-final-render-url
+- Live app: [huskyprep-final.onrender.com](https://huskyprep-final.onrender.com)
 - Project 3 version: [github.com/Drashti0913/huskyprep](https://github.com/Drashti0913/huskyprep), live at [huskyprep.onrender.com](https://huskyprep.onrender.com)
 - Final project video: TODO-add-final-video-link
 - Final project slides: TODO-add-final-slides-link
