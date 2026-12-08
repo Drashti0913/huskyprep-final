@@ -1,5 +1,5 @@
 import PropTypes from "prop-types";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { deleteExperience, listExperiences } from "../../api/experiencesApi.js";
 import { metaShape, userShape } from "../../utils/propShapes.js";
 import ConfirmDialog from "../common/ConfirmDialog.jsx";
@@ -7,7 +7,6 @@ import Pagination from "../common/Pagination.jsx";
 import ExperienceCard from "./ExperienceCard.jsx";
 import ExperienceFilters from "./ExperienceFilters.jsx";
 import ExperienceForm from "./ExperienceForm.jsx";
-import "./ExperiencesPage.css";
 
 const PAGE_SIZE = 10;
 
@@ -23,6 +22,20 @@ export default function ExperiencesPage({
   const [reloadKey, setReloadKey] = useState(0);
   const [editing, setEditing] = useState(null);
   const [toDelete, setToDelete] = useState(null);
+  const resultsHeading = useRef(null);
+  const formRegion = useRef(null);
+
+  // Keeps keyboard and screen reader users oriented after the list changes.
+  const focusResults = () => resultsHeading.current?.focus();
+  const justDeleted = useRef(false);
+
+  // The deleted card's button is gone, so send focus to the list heading.
+  const handleDialogClosed = useCallback(() => {
+    if (justDeleted.current) {
+      justDeleted.current = false;
+      resultsHeading.current?.focus();
+    }
+  }, []);
 
   // Refetch whenever the filters, the page or a save/delete changes the list.
   useEffect(() => {
@@ -38,6 +51,21 @@ export default function ExperiencesPage({
   }, [filters, page, reloadKey, onNotify]);
 
   const reload = () => setReloadKey((key) => key + 1);
+
+  function changePage(next) {
+    setPage(next);
+    focusResults();
+  }
+
+  function startEdit(experience) {
+    setEditing(experience);
+    formRegion.current?.scrollIntoView({ block: "start" });
+  }
+
+  function cancelEdit() {
+    setEditing(null);
+    focusResults();
+  }
 
   function handleSaved(saved, wasEdit) {
     setEditing(null);
@@ -57,6 +85,7 @@ export default function ExperiencesPage({
       setToDelete(null);
       if (data?.items.length === 1 && page > 1) setPage(page - 1);
       else reload();
+      justDeleted.current = true;
     } catch (err) {
       onNotify(err.message, "error");
     }
@@ -64,37 +93,27 @@ export default function ExperiencesPage({
 
   return (
     <div className="experiences-page">
-      <div className="experiences-intro">
-        <h1>Co-op interview experiences</h1>
+      <header className="page-heading">
+        <h1 id="page-title" tabIndex={-1}>
+          Co-op interview experiences
+        </h1>
         <p>
           Interview stories shared by Northeastern students: the rounds, the
           questions and what they would do differently.
         </p>
-      </div>
-      <div className="experiences-layout">
-        <aside>
-          {user ? (
-            <ExperienceForm
-              key={editing?._id || "new"}
-              meta={meta}
-              editing={editing}
-              onSaved={handleSaved}
-              onCancel={() => setEditing(null)}
-            />
-          ) : (
-            <div className="panel">
-              <h2>Share your interview</h2>
-              <p>Log in to post your own co-op interview experience.</p>
-              <button type="button" className="button" onClick={onRequireLogin}>
-                Log in or sign up
-              </button>
-            </div>
-          )}
-        </aside>
+        {user && (
+          <a className="page-jump" href="#experience-form-title">
+            Share your interview
+          </a>
+        )}
+      </header>
+      <div className="page-layout">
         <section aria-labelledby="experience-results-title">
           <h2
             id="experience-results-title"
-            className="experiences-results-title"
+            className="section-title"
+            ref={resultsHeading}
+            tabIndex={-1}
           >
             Browse experiences
           </h2>
@@ -119,10 +138,7 @@ export default function ExperiencesPage({
                   <ExperienceCard
                     experience={experience}
                     isOwner={user?._id === experience.authorId}
-                    onEdit={() => {
-                      setEditing(experience);
-                      window.scrollTo({ top: 0, behavior: "smooth" });
-                    }}
+                    onEdit={() => startEdit(experience)}
                     onDelete={() => setToDelete(experience)}
                   />
                 </li>
@@ -134,9 +150,28 @@ export default function ExperiencesPage({
             limit={PAGE_SIZE}
             total={data?.total ?? 0}
             label="Experience pages"
-            onPageChange={setPage}
+            onPageChange={changePage}
           />
         </section>
+        <aside ref={formRegion} aria-label="Share your interview">
+          {user ? (
+            <ExperienceForm
+              key={editing?._id || "new"}
+              meta={meta}
+              editing={editing}
+              onSaved={handleSaved}
+              onCancel={cancelEdit}
+            />
+          ) : (
+            <div className="panel">
+              <h2>Share your interview</h2>
+              <p>Log in to post your own co-op interview experience.</p>
+              <button type="button" className="button" onClick={onRequireLogin}>
+                Log in or sign up
+              </button>
+            </div>
+          )}
+        </aside>
       </div>
       <ConfirmDialog
         message={
@@ -146,6 +181,7 @@ export default function ExperiencesPage({
         }
         onConfirm={confirmDelete}
         onCancel={() => setToDelete(null)}
+        onClosed={handleDialogClosed}
       />
     </div>
   );

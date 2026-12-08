@@ -1,5 +1,5 @@
 import PropTypes from "prop-types";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { saveSession } from "../../api/sessionsApi.js";
 import { capitalize, todayString } from "../../utils/format.js";
 import { metaShape, sessionShape } from "../../utils/propShapes.js";
@@ -29,6 +29,20 @@ export default function SessionForm({ meta, editing, onSaved, onCancel }) {
   const [errors, setErrors] = useState({});
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
+  const formRef = useRef(null);
+
+  // After a failed submit, move focus to the first field that needs fixing.
+  useEffect(() => {
+    if (Object.keys(errors).length) {
+      formRef.current?.querySelector('[aria-invalid="true"]')?.focus();
+    }
+  }, [errors]);
+  const firstField = useRef(null);
+
+  // When editing starts, move keyboard focus into the form.
+  useEffect(() => {
+    if (editing) firstField.current?.focus();
+  }, [editing]);
 
   function handleChange(event) {
     setValues({ ...values, [event.target.name]: event.target.value });
@@ -68,13 +82,14 @@ export default function SessionForm({ meta, editing, onSaved, onCancel }) {
       className="panel session-form"
       aria-labelledby="session-form-title"
     >
-      <h2 id="session-form-title">
+      <h2 id="session-form-title" tabIndex={-1}>
         {editing ? "Edit session" : "Log a practice session"}
       </h2>
-      <form onSubmit={handleSubmit} noValidate>
+      <form ref={formRef} onSubmit={handleSubmit} noValidate>
         <div className="field">
           <label htmlFor="session-topic">Topic</label>
           <select
+            ref={firstField}
             id="session-topic"
             name="topic"
             value={values.topic}
@@ -143,6 +158,7 @@ export default function SessionForm({ meta, editing, onSaved, onCancel }) {
                 <input
                   type="radio"
                   name="confidence"
+                  aria-invalid={invalid("confidence")}
                   value={String(level)}
                   checked={values.confidence === String(level)}
                   onChange={handleChange}

@@ -15,6 +15,17 @@ export default function App() {
   const [notice, setNotice] = useState(null);
   const [loadError, setLoadError] = useState("");
   const timer = useRef();
+  const firstRender = useRef(true);
+
+  // After switching views, move focus to the new page title so keyboard and
+  // screen reader users start at the top of the new content.
+  useEffect(() => {
+    if (firstRender.current) {
+      firstRender.current = false;
+      return;
+    }
+    document.getElementById("page-title")?.focus();
+  }, [tab]);
 
   useEffect(() => {
     Promise.all([getCurrentUser(), getMeta()])
@@ -58,7 +69,9 @@ export default function App() {
       <PracticePage user={user} meta={meta} onNotify={notify} />
     ) : (
       <div className="panel app-login-prompt">
-        <h2>Your practice log is private</h2>
+        <h1 id="page-title" tabIndex={-1}>
+          Your practice log is private
+        </h1>
         <p>Log in or create an account to track your practice sessions.</p>
         <button
           type="button"
@@ -93,7 +106,7 @@ export default function App() {
         onTabChange={setTab}
         onLogout={handleLogout}
       />
-      <main id="main" className="app-main">
+      <main id="main" className="app-main" tabIndex={-1}>
         <Notice notice={notice} />
         {content}
       </main>

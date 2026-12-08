@@ -1,31 +1,53 @@
-/* Global tokens and base element styles. Component styles live next to each component. */
+/*
+  Global design tokens and base element styles.
+  Component styles live next to each component in a CSS file with the same name.
+
+  Palette
+    brand    Northeastern red, used only for the header and brand mark
+    primary  navy, for every approve / confirm action (Save, Log in, Apply)
+    neutral  outlined gray, for every cancel / secondary action
+    danger   red, only for destructive actions (Delete)
+  Type
+    Bricolage Grotesque for headings, Atkinson Hyperlegible for body text
+    (Atkinson was designed for low-vision readers, which suits an app students
+    skim between classes).
+*/
 :root {
-  --color-bg: #f6f5f3;
+  --color-brand: #c8102e;
+  --color-brand-dark: #a00d25;
+  --color-primary: #1d4e89;
+  --color-primary-dark: #163c69;
+  --color-primary-soft: #e6eef8;
+  --color-danger: #b42318;
+  --color-danger-dark: #8f1c13;
+  --color-danger-soft: #fdecea;
+  --color-success: #1b6b3a;
+  --color-success-soft: #e3f3e8;
+  --color-warning: #7a4d00;
+  --color-warning-soft: #fff1d6;
+  --color-bg: #f5f4f1;
   --color-surface: #ffffff;
-  --color-text: #1c1c1e;
-  --color-muted: #5a5a60;
-  --color-border: #cfcbc4;
-  --color-accent: #c8102e;
-  --color-accent-dark: #9a0c23;
+  --color-surface-muted: #f1efeb;
+  --color-text: #1b1b1f;
+  --color-muted: #55565c;
+  --color-border: #d6d2cb;
   --color-focus: #0b5fff;
-  --color-success-bg: #e2f3e6;
-  --color-success-text: #175a2a;
-  --color-error-bg: #fde8ea;
-  --color-error-text: #9a0c23;
+
+  --font-heading: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+  --font-body: "Atkinson Hyperlegible", "Segoe UI", Arial, sans-serif;
+
   --radius: 10px;
+  --radius-small: 6px;
+  /* 8px spacing scale */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 1rem;
   --space-4: 1.5rem;
-  --space-5: 2.5rem;
-  font-family:
-    system-ui,
-    -apple-system,
-    "Segoe UI",
-    Roboto,
-    "Helvetica Neue",
-    Arial,
-    sans-serif;
+  --space-5: 2rem;
+  --space-6: 3rem;
+
+  font-family: var(--font-body);
+  font-size: 100%;
   line-height: 1.55;
   color: var(--color-text);
   background: var(--color-bg);
@@ -48,9 +70,33 @@ body {
 
 h1,
 h2,
-h3 {
-  line-height: 1.2;
+h3,
+h4 {
+  font-family: var(--font-heading);
+  line-height: 1.15;
   margin: 0 0 var(--space-3);
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(1.9rem, 3.5vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  font-size: 1.35rem;
+  font-weight: 650;
+}
+
+h3 {
+  font-size: 1.15rem;
+  font-weight: 650;
+}
+
+h4 {
+  font-size: 0.95rem;
+  font-weight: 650;
 }
 
 p {
@@ -58,7 +104,7 @@ p {
 }
 
 a {
-  color: var(--color-accent);
+  color: var(--color-primary);
 }
 
 :focus-visible {
@@ -66,25 +112,37 @@ a {
   outline-offset: 2px;
 }
 
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Buttons: one style per role, used the same way on every page. */
 .button {
   font: inherit;
-  font-weight: 600;
+  font-weight: 700;
   color: #fff;
-  background: var(--color-accent);
-  border: 2px solid var(--color-accent);
-  border-radius: var(--radius);
-  padding: 0.5rem 1.05rem;
+  background: var(--color-primary);
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-small);
+  padding: 0.5rem 1.1rem;
+  min-height: 2.75rem;
   cursor: pointer;
   white-space: nowrap;
 }
 
 .button:hover {
-  background: var(--color-accent-dark);
-  border-color: var(--color-accent-dark);
+  background: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
 }
 
 .button:disabled {
-  opacity: 0.5;
+  opacity: 0.55;
   cursor: not-allowed;
 }
 
@@ -95,31 +153,44 @@ a {
 }
 
 .button-secondary:hover {
-  background: #eeece8;
+  background: var(--color-surface-muted);
   border-color: var(--color-muted);
 }
 
 .button-danger {
-  color: var(--color-error-text);
+  color: var(--color-danger);
   background: var(--color-surface);
-  border-color: var(--color-error-text);
+  border-color: var(--color-danger);
 }
 
 .button-danger:hover {
   color: #fff;
-  background: var(--color-error-text);
+  background: var(--color-danger);
+}
+
+.button-danger-solid {
+  color: #fff;
+  background: var(--color-danger);
+  border-color: var(--color-danger);
+}
+
+.button-danger-solid:hover {
+  background: var(--color-danger-dark);
+  border-color: var(--color-danger-dark);
 }
 
 .button-small {
   font-size: 0.9rem;
-  padding: 0.3rem 0.75rem;
+  padding: 0.3rem 0.8rem;
+  min-height: 2.25rem;
 }
 
+/* Forms */
 .field {
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
-  margin-bottom: var(--space-3);
+  margin: 0 0 var(--space-3);
   min-width: 0;
   border: 0;
   padding: 0;
@@ -127,7 +198,7 @@ a {
 
 .field label,
 .field legend {
-  font-weight: 600;
+  font-weight: 700;
   padding: 0;
 }
 
@@ -144,7 +215,8 @@ a {
 }
 
 .field-hint {
-  font-size: 0.85rem;
+  font-size: 0.875rem;
+  font-weight: 400;
   color: var(--color-muted);
   margin: 0;
 }
@@ -152,8 +224,8 @@ a {
 .field-error {
   margin: 0;
   font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--color-error-text);
+  font-weight: 700;
+  color: var(--color-danger);
 }
 
 input[type="text"],
@@ -165,39 +237,90 @@ select,
 textarea {
   font: inherit;
   width: 100%;
-  padding: 0.5rem 0.65rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.7rem;
   color: var(--color-text);
-  background: #fff;
+  background: var(--color-surface);
   border: 2px solid var(--color-border);
-  border-radius: 8px;
+  border-radius: var(--radius-small);
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+  border-color: var(--color-muted);
 }
 
 [aria-invalid="true"] {
-  border-color: var(--color-error-text) !important;
+  border-color: var(--color-danger) !important;
 }
 
 textarea {
   resize: vertical;
 }
 
+input[type="radio"],
+input[type="checkbox"] {
+  width: 1.15rem;
+  height: 1.15rem;
+  accent-color: var(--color-primary);
+}
+
 .radio-row {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-3);
+  gap: var(--space-2) var(--space-4);
 }
 
 .radio-row label {
   font-weight: 400;
   display: flex;
   align-items: center;
-  gap: var(--space-1);
+  gap: var(--space-2);
 }
 
+/* Shared layout pieces */
 .panel {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
   padding: var(--space-4);
+}
+
+.page-heading {
+  margin-bottom: var(--space-5);
+}
+
+/* Lets keyboard users jump straight to the form that sits after the list. */
+.page-jump {
+  display: inline-block;
+  margin-top: var(--space-3);
+  font-weight: 700;
+}
+
+.page-heading p {
+  color: var(--color-muted);
+  font-size: 1.1rem;
+  max-width: 62ch;
+  margin: 0;
+}
+
+/* Two-column page: main content first (left), form second (right). */
+.page-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 380px);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .page-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.section-title {
+  font-size: 1.35rem;
 }
 
 .form-actions {
@@ -208,7 +331,8 @@ textarea {
 
 .summary-text {
   color: var(--color-muted);
-  font-weight: 600;
+  font-weight: 700;
+  margin: var(--space-3) 0;
 }
 
 .card-list {
@@ -220,7 +344,7 @@ textarea {
 }
 
 .empty-state {
-  padding: var(--space-4);
+  padding: var(--space-5);
   text-align: center;
   color: var(--color-muted);
   background: var(--color-surface);
@@ -232,9 +356,10 @@ textarea {
   display: inline-block;
   font-size: 0.8rem;
   font-weight: 700;
-  padding: 0.1rem 0.6rem;
+  padding: 0.15rem 0.65rem;
   border-radius: 999px;
   border: 1px solid var(--color-border);
-  background: #f1efeb;
+  background: var(--color-surface-muted);
+  color: var(--color-text);
   white-space: nowrap;
 }

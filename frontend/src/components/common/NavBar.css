@@ -2,22 +2,26 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2) var(--space-3);
+  gap: var(--space-2) var(--space-5);
   padding: var(--space-3) max(1rem, calc((100% - 1200px) / 2));
-  background: var(--color-accent);
+  background: var(--color-brand);
   color: #fff;
 }
 
 .navbar-brand {
-  font: inherit;
-  font-size: 1.4rem;
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
   font-weight: 800;
+  letter-spacing: -0.01em;
   color: #fff;
   background: none;
   border: 0;
   padding: 0;
   cursor: pointer;
+}
+
+.navbar nav {
+  flex: 1;
 }
 
 .navbar-tabs {
@@ -31,20 +35,25 @@
 
 .navbar-tab {
   font: inherit;
-  font-weight: 600;
+  font-weight: 700;
   color: #fff;
   background: none;
   border: 0;
-  border-radius: var(--radius);
+  border-radius: var(--radius-small);
   padding: var(--space-2) var(--space-3);
+  min-height: 2.75rem;
   cursor: pointer;
 }
 
 .navbar-tab:hover,
 .navbar-tab[aria-current="page"] {
   background: rgb(255 255 255 / 18%);
+}
+
+.navbar-tab[aria-current="page"] {
   text-decoration: underline;
-  text-underline-offset: 4px;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
 }
 
 .navbar-user {
@@ -56,4 +65,20 @@
 
 .navbar :focus-visible {
   outline-color: #fff;
+}
+
+/* On narrow screens the tabs get their own row under the brand and account. */
+@media (max-width: 720px) {
+  .navbar {
+    justify-content: space-between;
+  }
+
+  .navbar nav {
+    order: 3;
+    flex-basis: 100%;
+  }
+
+  .navbar-tab {
+    padding: var(--space-2);
+  }
 }

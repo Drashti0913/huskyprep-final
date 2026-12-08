@@ -1,5 +1,5 @@
 import PropTypes from "prop-types";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { saveExperience } from "../../api/experiencesApi.js";
 import { capitalize } from "../../utils/format.js";
 import { experienceShape, metaShape } from "../../utils/propShapes.js";
@@ -33,6 +33,20 @@ export default function ExperienceForm({ meta, editing, onSaved, onCancel }) {
   const [errors, setErrors] = useState({});
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
+  const formRef = useRef(null);
+
+  // After a failed submit, move focus to the first field that needs fixing.
+  useEffect(() => {
+    if (Object.keys(errors).length) {
+      formRef.current?.querySelector('[aria-invalid="true"]')?.focus();
+    }
+  }, [errors]);
+  const firstField = useRef(null);
+
+  // When editing starts, move keyboard focus into the form.
+  useEffect(() => {
+    if (editing) firstField.current?.focus();
+  }, [editing]);
 
   function handleChange(event) {
     setValues({ ...values, [event.target.name]: event.target.value });
@@ -100,13 +114,14 @@ export default function ExperienceForm({ meta, editing, onSaved, onCancel }) {
       className="panel experience-form"
       aria-labelledby="experience-form-title"
     >
-      <h2 id="experience-form-title">
+      <h2 id="experience-form-title" tabIndex={-1}>
         {editing ? "Edit your experience" : "Share your interview"}
       </h2>
-      <form onSubmit={handleSubmit} noValidate>
+      <form ref={formRef} onSubmit={handleSubmit} noValidate>
         <div className="field">
           <label htmlFor="experience-company">Company</label>
           <input
+            ref={firstField}
             id="experience-company"
             name="company"
             type="text"
@@ -161,6 +176,7 @@ export default function ExperienceForm({ meta, editing, onSaved, onCancel }) {
                 <input
                   type="radio"
                   name="difficulty"
+                  aria-invalid={invalid("difficulty")}
                   value={level}
                   checked={values.difficulty === level}
                   onChange={handleChange}

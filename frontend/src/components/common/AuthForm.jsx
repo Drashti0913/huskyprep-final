@@ -1,5 +1,5 @@
 import PropTypes from "prop-types";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { logIn, signUp } from "../../api/authApi.js";
 import "./AuthForm.css";
 
@@ -9,6 +9,14 @@ export default function AuthForm({ onAuthenticated }) {
   const [errors, setErrors] = useState({});
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
+  const formRef = useRef(null);
+
+  // After a failed submit, move focus to the first field that needs fixing.
+  useEffect(() => {
+    if (Object.keys(errors).length) {
+      formRef.current?.querySelector('[aria-invalid="true"]')?.focus();
+    }
+  }, [errors]);
   const isLogin = mode === "login";
 
   function handleChange(event) {
@@ -32,13 +40,15 @@ export default function AuthForm({ onAuthenticated }) {
   }
 
   return (
-    <section className="panel auth-form" aria-labelledby="auth-title">
-      <h1 id="auth-title">{isLogin ? "Log in" : "Create an account"}</h1>
+    <section className="panel auth-form" aria-labelledby="page-title">
+      <h1 id="page-title" tabIndex={-1}>
+        {isLogin ? "Log in" : "Create an account"}
+      </h1>
       <p className="field-hint">
         Anyone can browse interview experiences. An account lets you share your
         own and keep a private practice log.
       </p>
-      <form onSubmit={handleSubmit} noValidate>
+      <form ref={formRef} onSubmit={handleSubmit} noValidate>
         <div className="field">
           <label htmlFor="auth-username">Username</label>
           <input

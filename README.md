@@ -21,11 +21,16 @@ taught by Prof. John Alexis Guerra Gómez.
 
 ## Links
 
-- Code: [github.com/Drashti0913/huskyprep](https://github.com/Drashti0913/huskyprep)
-- Live app: [huskyprep.onrender.com](https://huskyprep.onrender.com)
-- Demo video: [Youtube](https://youtu.be/nGKc4q1QWD0)
-- Slides: [Google Slides](https://docs.google.com/presentation/d/1Y3Ol38MDR39I9MwgHsdD70JorNTz_zEl5H7wt61QMBA/edit?usp=sharing)
+- Code: [github.com/Drashti0913/huskyprep-final](https://github.com/Drashti0913/huskyprep-final)
+- Live app: TODO-add-final-render-url
+- Project 3 version: [github.com/Drashti0913/huskyprep](https://github.com/Drashti0913/huskyprep), live at [huskyprep.onrender.com](https://huskyprep.onrender.com)
+- Final project video: TODO-add-final-video-link
+- Final project slides: TODO-add-final-slides-link
+- Usability study report: TODO-add-usability-report-link
+- Project 3 video: [YouTube](https://youtu.be/nGKc4q1QWD0)
+- Project 3 slides: [Google Slides](https://docs.google.com/presentation/d/1Y3Ol38MDR39I9MwgHsdD70JorNTz_zEl5H7wt61QMBA/edit?usp=sharing)
 - Design document: [docs/DESIGN.md](docs/DESIGN.md)
+- Usability study plan: [docs/USABILITY_STUDY_PLAN.md](docs/USABILITY_STUDY_PLAN.md)
 
 ## Project objective
 
@@ -50,6 +55,53 @@ lets students:
   and filters to find weak topics.
 
 The _How to use_ tab in the app has the same instructions.
+
+## Design and accessibility (final project)
+
+For the final project we iterated on the Project 3 app with design,
+accessibility and usability in mind. Details and reasoning are in
+[docs/DESIGN.md](docs/DESIGN.md#8-final-project-iteration).
+
+**Typography.** Headings use
+[Bricolage Grotesque](https://fonts.google.com/specimen/Bricolage+Grotesque)
+and body text uses
+[Atkinson Hyperlegible](https://fonts.google.com/specimen/Atkinson+Hyperlegible),
+a typeface designed by the Braille Institute for readers with low vision. The
+expressive heading face contrasts with the very plain, legible body face.
+
+**Color palette.** Every color is a CSS variable in
+`frontend/src/index.css`.
+
+| Role                     | Color                      | Used for                                          |
+| ------------------------ | -------------------------- | ------------------------------------------------- |
+| Brand                    | `#c8102e` Northeastern red | Header and brand mark only                        |
+| Approve / primary action | `#1d4e89` navy             | Every confirm button: Log in, Apply filters, Save |
+| Cancel / secondary       | white, gray border         | Every cancel button: Clear, Cancel edit, Cancel   |
+| Destructive              | `#b42318` red              | Delete buttons and the delete confirmation        |
+| Status                   | green, amber, red tints    | Offer/rejected badges, confidence, weak topics    |
+
+**Layout.** The most important content is at the top left of each page: the
+page title, then the list you came to browse. Forms sit in the right column.
+Spacing follows an 8px scale, and filter fields line up on an even grid.
+
+**Keyboard and screen readers.**
+
+- Everything works with the keyboard: a skip link, real buttons, and a native
+  `<dialog>` for delete confirmations.
+- Switching tabs moves focus to the new page title.
+- Starting an edit moves focus into the form, and a failed submit moves focus
+  to the first field with an error.
+- After a delete, focus goes to the list heading.
+- "Log a practice session" and "Share your interview" links jump straight to
+  the forms.
+- HTML elements follow the visual order: header, navigation, main (title,
+  list, then form) and footer, with one `h1` per view.
+
+**Accessibility tests.** Lighthouse scores 100 for accessibility, best
+practices and SEO on desktop and mobile. axe DevTools reports no violations on
+the Interview experiences, My practice, How to use and Log in views, including
+with the delete dialog open. axe may list a text area as "needs review" when it
+is cut off by the bottom of the window; it passes once scrolled into view.
 
 ## Tech stack
 
@@ -89,8 +141,8 @@ Requirements: Node.js 22 or newer and a MongoDB database (local or
 [MongoDB Atlas](https://www.mongodb.com/atlas)).
 
 ```bash
-git clone https://github.com/Drashti0913/huskyprep.git
-cd huskyprep
+git clone https://github.com/Drashti0913/huskyprep-final.git
+cd huskyprep-final
 npm install
 cp .env.example .env    # set MONGO_URI and SESSION_SECRET
 npm run seed            # synthetic data, replaces existing documents

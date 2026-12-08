@@ -3,15 +3,25 @@ import { useEffect, useRef } from "react";
 import "./ConfirmDialog.css";
 
 // Uses the native <dialog> element so focus and Escape work without extra code.
-export default function ConfirmDialog({ message, onConfirm, onCancel }) {
+export default function ConfirmDialog({
+  message,
+  onConfirm,
+  onCancel,
+  onClosed,
+}) {
   const dialogRef = useRef(null);
   const open = Boolean(message);
 
   useEffect(() => {
     const dialog = dialogRef.current;
     if (open && !dialog.open) dialog.showModal();
-    if (!open && dialog.open) dialog.close();
-  }, [open]);
+    if (!open && dialog.open) {
+      // Closing returns focus to the button that opened the dialog; onClosed
+      // lets the page move focus elsewhere when that button no longer exists.
+      dialog.close();
+      onClosed?.();
+    }
+  }, [open, onClosed]);
 
   return (
     <dialog ref={dialogRef} className="confirm-dialog" onCancel={onCancel}>
@@ -26,7 +36,7 @@ export default function ConfirmDialog({ message, onConfirm, onCancel }) {
         </button>
         <button
           type="button"
-          className="button button-danger"
+          className="button button-danger-solid"
           onClick={onConfirm}
         >
           Delete
@@ -40,4 +50,5 @@ ConfirmDialog.propTypes = {
   message: PropTypes.string,
   onConfirm: PropTypes.func.isRequired,
   onCancel: PropTypes.func.isRequired,
+  onClosed: PropTypes.func,
 };

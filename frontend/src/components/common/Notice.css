@@ -1,16 +1,17 @@
 .notice {
-  padding: var(--space-3);
+  padding: var(--space-3) var(--space-4);
   border-radius: var(--radius);
-  margin-bottom: var(--space-3);
-  font-weight: 600;
+  border-left: 0;
+  margin-bottom: var(--space-4);
+  font-weight: 700;
 }
 
 .notice[data-type="success"] {
-  background: var(--color-success-bg);
-  color: var(--color-success-text);
+  background: var(--color-success-soft);
+  color: var(--color-success);
 }
 
 .notice[data-type="error"] {
-  background: var(--color-error-bg);
-  color: var(--color-error-text);
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
 }

@@ -205,3 +205,84 @@ Each component lives in its own `.jsx` file with a `.css` file of the same name
 | POST   | `/api/sessions`        | Yes    | Create a session                          |
 | PUT    | `/api/sessions/:id`    | Owner  | Update own session                        |
 | DELETE | `/api/sessions/:id`    | Owner  | Delete own session                        |
+
+## 8. Final project iteration
+
+For the final project we revisited the Project 3 app with design, accessibility
+and usability in mind. These are the changes and the reasons for them.
+
+### Hierarchy of design
+
+- Each view starts with a single `h1` at the top left, followed by a one-line
+  description.
+- The content people come for (the experience list, the topic summary and the
+  session list) is now in the left column. The forms moved to the right
+  column. In Project 3 the form came first, which pushed results down and to
+  the right.
+- Card titles are the largest text inside each card, followed by the role,
+  then details. Status badges sit in the top right corner of every card.
+
+### Alignment and spacing
+
+- All spacing uses one 8px scale (`--space-1` to `--space-6`).
+- Filter fields line up on an even three-column grid (two columns on tablets,
+  one on phones) instead of wrapping unevenly.
+- Cards, panels and forms share the same inner padding (24px) and corner
+  radius.
+- Numbers in the topic summary are right-aligned with tabular figures, so they
+  line up.
+
+### Color palette
+
+The palette starts from Northeastern red, since the app is for Northeastern
+students, and keeps red for the brand header and destructive actions only.
+Approve and cancel actions use the same colors everywhere:
+
+| Role               | Value                           | Examples                                     |
+| ------------------ | ------------------------------- | -------------------------------------------- |
+| Brand              | `#c8102e`                       | Header                                       |
+| Approve (primary)  | `#1d4e89`                       | Log in, Sign up, Apply filters, Share, Save  |
+| Cancel (secondary) | `#ffffff` with `#d6d2cb` border | Clear, Cancel edit, Cancel in the dialog     |
+| Destructive        | `#b42318`                       | Delete, and the Delete button in the dialog  |
+| Success            | `#1b6b3a` on `#e3f3e8`          | Offer, confidence 4-5, saved messages        |
+| Warning            | `#7a4d00` on `#fff1d6`          | Medium difficulty, confidence 3, weak topics |
+| Text / muted       | `#1b1b1f` / `#55565c`           | Body and secondary text                      |
+| Background         | `#f5f4f1`                       | Page background (white cards sit on top)     |
+
+All text and badge color pairs meet WCAG AA contrast. We also fixed a bug where
+the global stylesheet loaded after the component styles and turned the "Hard"
+badge white-on-gray.
+
+### Typography
+
+- **Bricolage Grotesque** (headings) is a modern grotesque with some
+  character, used at heavy weights for page and card titles.
+- **Atkinson Hyperlegible** (body, labels, buttons) was designed for low-vision
+  readers. Its letters are easy to tell apart (for example `l`, `I` and `1`),
+  which helps with company names and numbers.
+- The pairing contrasts a distinctive display face with a quiet, legible text
+  face. Both load from Google Fonts with system fallbacks.
+
+### Keyboard and semantic order
+
+- A skip link goes straight to the main content.
+- Changing views moves focus to the new page title.
+- Starting an edit focuses the first form field. A failed submit focuses the
+  first invalid field.
+- Deleting returns focus to the list heading instead of losing it.
+- "Share your interview" and "Log a practice session" links jump to the forms,
+  so keyboard users don't have to tab through the whole list.
+- The DOM order matches the visual order: header, nav, main (title, content,
+  form), footer.
+
+### Accessibility testing
+
+| Tool                 | Result                                                           |
+| -------------------- | ---------------------------------------------------------------- |
+| Lighthouse (desktop) | Accessibility 100, Best practices 100, SEO 100                   |
+| Lighthouse (mobile)  | Accessibility 100, Best practices 100, SEO 100                   |
+| axe-core 4.10        | 0 violations on every view, including the open delete dialog     |
+| Keyboard only        | Log in, browse, filter, create, edit and delete on both features |
+
+Before the changes, Lighthouse accessibility was 96 because of the badge
+contrast bug.

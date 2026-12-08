@@ -2,8 +2,10 @@ import "./HowToUse.css";
 
 export default function HowToUse() {
   return (
-    <section className="how-to-use" aria-labelledby="how-to-title">
-      <h1 id="how-to-title">How to use HuskyPrep</h1>
+    <section className="how-to-use" aria-labelledby="page-title">
+      <h1 id="page-title" tabIndex={-1}>
+        How to use HuskyPrep
+      </h1>
       <p className="how-to-lead">
         HuskyPrep helps Northeastern students prepare for co-op interviews in
         two ways: by learning from other students&apos; real interviews, and by
@@ -46,6 +48,16 @@ export default function HowToUse() {
           </ol>
         </article>
       </div>
+      <article className="panel how-to-keyboard">
+        <h2>Using a keyboard</h2>
+        <p>
+          Every part of HuskyPrep works without a mouse. Press Tab to move
+          forward and Shift+Tab to go back, Enter to press a button, and the
+          arrow keys to choose an option. Use the Skip to main content link at
+          the top of each page, or the links under each page title to jump
+          straight to the form.
+        </p>
+      </article>
       <p className="field-hint">
         Want to try it without signing up? Log in as <strong>demo</strong> with
         the password <strong>huskyprep-demo</strong>.
